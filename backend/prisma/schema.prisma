@@ -1,0 +1,91 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_URI")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+model GeneralMetric {
+  metricType MetricType @unique
+  current    Int
+  change     Int
+
+  @@map("general_metrics")
+}
+
+model Followers {
+  id     String          @id @default(cuid())
+  value  Int
+  source FollowersSource
+  date   DateTime
+
+  @@map("followers")
+}
+
+model ViewSources {
+  id     String            @id @default(cuid())
+  value  Int
+  source ViewSourcesSource
+  date   DateTime
+
+  @@map("view_sources")
+}
+
+model Languages {
+  id     String          @id @default(cuid())
+  value  Int
+  source LanguagesSource
+  date   DateTime
+
+  @@map("languages")
+}
+
+model Activities {
+  id     String   @id @default(cuid())
+  value  Int
+  source String
+  date   DateTime
+
+  @@map("activities")
+}
+
+enum MetricType {
+  SUBSCRIBERS
+  POST_VIEWS
+  REACTIONS
+  NOTIFICATIONS
+  FORWARDING
+}
+
+enum FollowersSource {
+  JOINED
+  LEFT
+}
+
+enum ViewSourcesSource {
+  FOLLOWERS
+  URL
+  OTHER
+  CHANNELS
+  SEARCH
+  PM
+  GROUPS
+}
+
+enum LanguagesSource {
+  RUSSION
+  ENGLISH
+  UKRAINIAN
+  ITALIAN
+  CHINESE
+  SPANISH
+  GERMAN
+}
+
+enum ActivitySource {
+  VIEWS
+  SHARES
+}

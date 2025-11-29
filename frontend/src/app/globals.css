@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-positive: #34c759;
+  --color-negative: #ff3b30;
+  --color-subtitle: #3c3c4399;
+}
